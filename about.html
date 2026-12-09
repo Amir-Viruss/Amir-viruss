@@ -12,42 +12,31 @@
         }
         canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
         
-        /* کانتینر اصلی برای قرار دادن ترمینال و دکمه روی هم */
+        /* کانتینر اصلی */
         .main-container {
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 90%;
-            max-width: 500px;
+            z-index: 1; display: flex; flex-direction: column;
+            align-items: center; width: 90%; max-width: 500px;
         }
 
-        /* استایل پنجره ترمینال */
+        /* پنجره ترمینال */
         .terminal-window {
-            width: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
-            border: 1px solid #0f0;
-            border-radius: 6px;
+            width: 100%; background-color: rgba(0, 0, 0, 0.85);
+            border: 1px solid #0f0; border-radius: 6px;
             box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
-            overflow: hidden;
-            min-height: 150px; 
+            overflow: hidden; min-height: 150px; 
         }
         
         .terminal-body {
-            padding: 20px;
-            font-size: 1.1rem;
-            line-height: 1.8;
+            padding: 20px; font-size: 1.1rem; line-height: 1.8;
         }
         
         .prompt { color: #0f0; }
         .command-text { color: #fff; }
         .output { color: #0f0; text-shadow: 0 0 5px #0f0; }
         
-        /* دکمه بازگشت - حالا زیر ترمینال قرار داره */
+        /* دکمه بازگشت */
         .back-btn {
-            margin-top: 20px;
-            display: none; /* اولش مخفیه */
-            color: #f00;
+            margin-top: 20px; display: none; color: #f00;
             text-decoration: none; font-weight: bold; border: 1px solid #f00;
             padding: 8px 20px; transition: all 0.3s ease; border-radius: 4px;
             background: rgba(0, 0, 0, 0.7); cursor: pointer; font-family: inherit;
@@ -67,14 +56,9 @@
     <canvas id="matrix"></canvas>
     
     <div class="main-container">
-        <!-- کادر ترمینال (بدون هدر) -->
         <div class="terminal-window">
-            <div class="terminal-body" id="terminal">
-                <!-- محتوا توسط جاوااسکریپت ساخته میشه -->
-            </div>
+            <div class="terminal-body" id="terminal"></div>
         </div>
-        
-        <!-- دکمه بازگشت خارج از کادر ترمینال -->
         <a href="index.html" class="back-btn" id="backBtn">[ cd ../ ] Back to Home</a>
     </div>
 
@@ -105,10 +89,10 @@
         const terminal = document.getElementById('terminal');
         const backBtn = document.getElementById('backBtn');
         
-        // تنظیمات متن
-        const promptText = "root@amir:~# ";
+        // تنظیمات متن (تغییرات اینجا اعمال شد)
+        const promptText = "root# "; 
         const command = "whoami";
-        const result = "AmirAhmadi"; 
+        const result = "Amir Ahmadi"; 
 
         let i = 0;
         let j = 0;
@@ -133,18 +117,15 @@
                 j++;
                 setTimeout(typeResult, 100);
             } else {
-                // وقتی تایپ تموم شد، فقط نشانگر رو نگه می‌داریم و دکمه رو بیرون نمایش میدیم
                 terminal.innerHTML = `
                     <span class="prompt">${promptText}</span><span class="command-text">${command}</span><br>
                     <span class="output">${result}</span>
                     <span class="cursor"></span>
                 `;
-                // نمایش دکمه زیر کادر
                 backBtn.style.display = "inline-block";
             }
         }
 
-        // شروع انیمیشن با یک وقفه 1 ثانیه‌ای
         setTimeout(typeCommand, 1000);
     </script>
 </body>
